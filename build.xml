@@ -24,6 +24,7 @@
 
 <!-- Build -->
 <property name="java.level" value="11"/>
+<property name="SRC.ENC" value="UTF-8"/>
 <property name="build.dir" value="build"/>
 <property name="classes.dir" value="${build.dir}/classes"/>
 
@@ -159,20 +160,20 @@
 
     <delete dir="${package.dir}"/>
 
-	<!-- Web resource -->
+    <!-- 静的コンテンツ（css, js, images） -->
     <mkdir dir="${package.dir}/${plugin.id}"/>
 
     <copy
         todir="${package.dir}/${plugin.id}">
 
-        <fileset dir="${webcontent.dir}"/>
+        <fileset dir="${plugin.id}"/>
 
     </copy>
 
     <!-- META-INF -->
     <mkdir dir="${package.dir}/META-INF"/>
 
-    <!-- classes -->
+    <!-- classes（このプラグインのパッケージ配下のみ抽出） -->
     <mkdir
         dir="${package.dir}/WEB-INF/classes/${pkg.path}"/>
 
@@ -184,32 +185,13 @@
 
     </copy>
 
-    <!-- plugin -->
+    <!-- サーバー側一式（jsp, src, plugin.xml, struts_config.xml） -->
     <copy
-        todir="${package.dir}/WEB-INF/plugin/${plugin.id}/jsp">
+        todir="${package.dir}/WEB-INF/plugin/${plugin.id}">
 
-        <fileset dir="${jsp.dir}"/>
+        <fileset dir="WEB-INF/plugin/${plugin.id}"/>
 
     </copy>
-
-    <copy
-        todir="${package.dir}/WEB-INF/plugin/${plugin.id}/src">
-
-        <fileset dir="${src.dir}"/>
-
-    </copy>
-
-
-    <copy
-        file="${conf.dir}/plugin.xml"
-        tofile="${package.dir}/WEB-INF/plugin/${plugin.id}/plugin.xml"/>
-
-
-    <copy
-        file="${conf.dir}/struts_config.xml"
-        tofile="${package.dir}/WEB-INF/plugin/${plugin.id}/struts_config.xml"/>
-
-
 
     <!-- Zip -->
     <zip
@@ -221,9 +203,7 @@
         Package completed.
     </echo>
 
-
 </target>
-
 
 <!--
 ====================================================
