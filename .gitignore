@@ -1,0 +1,5 @@
+build/
+dist/
+build.properties
+.settings/
+.classpath.local

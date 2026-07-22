@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project name="gs-plugin-template"
+         default="deploy-dev"
+         basedir=".">
+
+<!--
+====================================================
+     Properties
+====================================================
+-->
+
+<property file="build.properties"/>
+
+<fail unless="plugin.id"
+      message="build.properties に plugin.id を設定してください"/>
+<fail unless="plugin.code"
+      message="build.properties に plugin.code を設定してください"/>
+<fail unless="gsession.dir"
+      message="build.properties に gsession.dir を設定してください"/>
+
+<!-- Source -->
+<property name="src.dir" value="WEB-INF/plugin/${plugin.id}/src"/>
+
+<!-- Build -->
+<property name="java.level" value="11"/>
+<property name="build.dir" value="build"/>
+<property name="classes.dir" value="${build.dir}/classes"/>
+
+<!-- Package -->
+<property name="pkg.path" value="jp/groupsession/v2/${plugin.code}"/>
+
+<!-- Distribution -->
+<property name="dist.dir" value="dist"/>
+<property name="package.dir"
+          value="${dist.dir}/${plugin.id}"/>
+
+<!--
+====================================================
+     Classpath
+====================================================
+-->
+
+<path id="compile.classpath">
+
+    <!-- GroupSession class -->
+    <pathelement
+        location="${gsession.dir}/WEB-INF/classes"/>
+
+    <!-- GroupSession library -->
+    <fileset dir="${gsession.dir}/WEB-INF/lib">
+        <include name="**/*.jar"/>
+        <include name="**/*.zip"/>
+    </fileset>
+
+    <!-- Servlet etc -->
+    <fileset dir="${tomcat.dir}/lib">
+        <include name="**/*.jar"/>
+    </fileset>
+
+</path>
+
+<!--
+====================================================
+     Init
+====================================================
+-->
+
+<target name="init">
+	<echo>java.home = ${java.home}</echo>
+	<echo>java.version = ${java.version}</echo>
+	<echo>ant.java.version = ${ant.java.version}</echo>
+</target>
+
+<!--
+====================================================
+     Compile
+====================================================
+-->
+
+<target name="compile" depends="init">
+
+    <echo>
+        Compile plugin ${plugin.id}
+        plugin.code=${plugin.code}
+        gsession.dir=${gsession.dir}
+    </echo>
+
+	<mkdir dir="${classes.dir}"/>
+
+    <javac
+        srcdir="${src.dir}"
+        destdir="${classes.dir}"
+        source="${java.level}"
+        target="${java.level}"
+        debug="yes"
+        encoding="${SRC.ENC}"
+        includeantruntime="false">
+
+        <classpath refid="compile.classpath"/>
+        <compilerarg value="-Xlint:unchecked"/>
+    </javac>
+
+</target>
+
+<!--
+====================================================
+     Deploy for Development
+     GroupSessionへ反映
+====================================================
+-->
+
+<target name="deploy-dev" depends="compile">
+
+    <echo>
+        Deploy plugin ${plugin.id}
+    </echo>
+
+    <!-- classes -->
+    <mkdir dir="${gsession.dir}/WEB-INF/classes"/>
+    <copy todir="${gsession.dir}/WEB-INF/classes"
+          overwrite="true">
+
+        <fileset dir="${classes.dir}">
+            <include name="**/*.class"/>
+        </fileset>
+
+    </copy>
+
+    <!-- サーバー側コンテンツ（ロジック・設定・画面生成用JSP） -->
+    <mkdir dir="${gsession.dir}/WEB-INF/plugin/${plugin.id}"/>
+	<copy
+		todir="${gsession.dir}/WEB-INF/plugin/${plugin.id}"
+		overwrite="true">
+		<fileset dir="WEB-INF/plugin/${plugin.id}"/>
+	</copy>
+
+	<!-- 静的コンテンツ（css, js, images） -->
+	<mkdir dir="${gsession.dir}/${plugin.id}"/>
+	<copy
+		todir="${gsession.dir}/${plugin.id}"
+		overwrite="true">
+		<fileset dir="${plugin.id}"/>
+	</copy>
+
+    <echo>
+        Deploy completed.
+    </echo>
+</target>
+
+<!--
+====================================================
+     Package
+     配布用
+====================================================
+ -->
+
+<target name="package" depends="compile">
+
+    <delete dir="${package.dir}"/>
+
+	<!-- Web resource -->
+    <mkdir dir="${package.dir}/${plugin.id}"/>
+
+    <copy
+        todir="${package.dir}/${plugin.id}">
+
+        <fileset dir="${webcontent.dir}"/>
+
+    </copy>
+
+    <!-- META-INF -->
+    <mkdir dir="${package.dir}/META-INF"/>
+
+    <!-- classes -->
+    <mkdir
+        dir="${package.dir}/WEB-INF/classes/${pkg.path}"/>
+
+    <copy
+        todir="${package.dir}/WEB-INF/classes/${pkg.path}">
+
+        <fileset
+            dir="${classes.dir}/${pkg.path}"/>
+
+    </copy>
+
+    <!-- plugin -->
+    <copy
+        todir="${package.dir}/WEB-INF/plugin/${plugin.id}/jsp">
+
+        <fileset dir="${jsp.dir}"/>
+
+    </copy>
+
+    <copy
+        todir="${package.dir}/WEB-INF/plugin/${plugin.id}/src">
+
+        <fileset dir="${src.dir}"/>
+
+    </copy>
+
+
+    <copy
+        file="${conf.dir}/plugin.xml"
+        tofile="${package.dir}/WEB-INF/plugin/${plugin.id}/plugin.xml"/>
+
+
+    <copy
+        file="${conf.dir}/struts_config.xml"
+        tofile="${package.dir}/WEB-INF/plugin/${plugin.id}/struts_config.xml"/>
+
+
+
+    <!-- Zip -->
+    <zip
+        destfile="${dist.dir}/${plugin.id}.zip"
+        basedir="${dist.dir}"
+        includes="${plugin.id}/**"/>
+
+    <echo>
+        Package completed.
+    </echo>
+
+
+</target>
+
+
+<!--
+====================================================
+     Clean
+====================================================
+-->
+
+<target name="clean">
+    <delete dir="${build.dir}"/>
+    <delete dir="${dist.dir}"/>
+</target>
+
+</project>

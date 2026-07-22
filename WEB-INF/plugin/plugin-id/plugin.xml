@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="shift_jis" ?>
+
+<plugin>
+
+  <!-- プラグインID -->
+  <!-- 半角英数字で10文字以内 -->
+  <id>plugin-id</id>
+
+  <!-- プラグインSHORT-ID -->
+  <!-- 半角英数字で3文字 -->
+  <short-id>tpl</short-id>
+
+  <!-- 名称 -->
+  <!-- 全角８文字以内 -->
+  <name>ニュープラグイン</name>
+
+  <!-- 説明 -->
+  <description>プラグインの説明</description>
+
+  <!-- トップメニュー情報 -->
+  <topmenu-info>
+
+    <!-- 表示/非表示 -->
+    <view>true</view>
+
+    <!-- アイコンクリック時の遷移先URL -->
+    <url>../plugin-id/main_list.do</url>
+
+    <!-- アイコン画像パス -->
+    <icon>../plugin-id/images/menu_icon_single.gif</icon>
+    <iconClassic>../plugin-id/images/menu_icon_single.gif</iconClassic>
+
+  </topmenu-info>
+
+  <!-- 管理者設定情報 -->
+  <adminsetting-info>
+
+    <!-- 表示/非表示 -->
+    <view>true</view>
+
+    <!-- 管理者設定メニューURL -->
+    <url>../plugin-id/admin_menu.do</url>
+
+    <!-- アイコン画像パス -->
+    <icon>../plugin-id/images/menu_icon_single.gif</icon>
+    <iconClassic>../plugin-id/images/menu_icon_single.gif</iconClassic>
+
+  </adminsetting-info>
+
+  <!-- 個人設定情報 -->
+  <privatesetting-info>
+
+    <!-- 表示/非表示 -->
+    <view>true</view>
+
+    <!-- 個人設定メニューURL -->
+    <url>../plugin-id/private_menu.do</url>
+
+    <!-- アイコン画像パス -->
+    <icon>../plugin-id/images/menu_icon_single.gif</icon>
+    <iconClassic>../plugin-id/images/menu_icon_single.gif</iconClassic>
+
+  </privatesetting-info>
+
+  <!-- ヘルプ情報 -->
+  <help-info>
+    <!-- 表示/非表示 -->
+    <view>false</view>
+  </help-info>
+
+  <!-- ログ出力 -->
+  <log-info>
+    <!-- 対象/非対象 -->
+    <output>true</output>
+  </log-info>
+
+</plugin>

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="shift_jis" ?>
+<!DOCTYPE struts-config PUBLIC
+	"-//Apache Software Foundation//DTD Struts Configuration 1.2//EN"
+	"http://jakarta.apache.org/struts/dtds/struts-config_1_2.dtd">
+
+<struts-config>
+
+  <!-- ========== Form Bean Definitions =============== -->
+  <form-beans>
+
+    <!-- name：plugin.xmlで指定したプラグインSHORT-IDで始まる名前を付ける -->
+    <!--       ※設定メニューに[管理者設定][個人設定]を表示するようになる -->
+    <!-- type：作成したFormクラスをパッケージ名から記述 -->
+    <form-bean name="tplMainListForm" type="jp.groupsession.v2.tpl.main.ListForm" />
+    <form-bean name="tplMainDetailForm" type="jp.groupsession.v2.tpl.main.DetailForm" />
+    <form-bean name="tplMainEditForm" type="jp.groupsession.v2.tpl.main.EditForm" />
+
+    <form-bean name="tplAdminMenuForm" type="jp.groupsession.v2.tpl.admn.MenuForm" />
+    <form-bean name="tplAdminBasicSetteingForm" type="jp.groupsession.v2.tpl.admn.BasicSetteingForm" />
+    <form-bean name="tplAdminFooSettingForm" type="jp.groupsession.v2.tpl.admn.FooSettingForm" />
+    <form-bean name="tplAdminBarSettingForm" type="jp.groupsession.v2.tpl.admn.BarSettingForm" />
+
+    <form-bean name="tplPrivateMenuForm" type="jp.groupsession.v2.tpl.prvt.MenuForm" />
+    <form-bean name="tplPrivateBasicSetteingForm" type="jp.groupsession.v2.tpl.prvt.BasicSetteingForm" />
+    <form-bean name="tplPrivateFooSettingForm" type="jp.groupsession.v2.tpl.prvt.FooSettingForm" />
+    <form-bean name="tplPrivateBarSettingForm" type="jp.groupsession.v2.tpl.prvt.BarSettingForm" />
+
+  </form-beans>
+
+  <!-- ========== Action Mapping Definitions ============= -->
+  <action-mappings>
+
+    <!-- 一覧画面 -->
+    <!-- name：form-beanに記述したnameと同じ値を記述 -->
+    <!-- type：作成したActionクラスをパッケージ名から記述 -->
+    <!-- input：作成したJSPファイルへのパスを記述します -->
+    <action
+      path="/plugin-id/main_list"
+      name="tplMainListForm"
+      scope="request"
+      type="jp.groupsession.v2.tpl.main.ListAction"
+      input="/WEB-INF/plugin/plugin-id/jsp/main_list.jsp"
+      validate="false">
+    </action>
+
+    <!-- 詳細画面 -->
+    <action
+      path="/plugin-id/main_detail"
+      name="tplMainDetailForm"
+      scope="request"
+      type="jp.groupsession.v2.tpl.main.DetailAction"
+      input="/WEB-INF/plugin/plugin-id/jsp/main_detail.jsp"
+      validate="false">
+    </action>
+
+    <!-- 編集画面 -->
+    <action
+      path="/plugin-id/main_edit"
+      name="tplMainEditForm"
+      scope="request"
+      type="jp.groupsession.v2.tpl.main.EditAction"
+      input="/WEB-INF/plugin/plugin-id/jsp/main_edit.jsp"
+      validate="false">
+    </action>
+
+    <!-- 管理者設定メニュー画面 -->
+    <action
+      path="/plugin-id/admin_menu"
+      name="tplAdminMenuForm"
+      scope="request"
+      type="jp.groupsession.v2.tpl.admn.MenuAction"
+      input="/WEB-INF/plugin/plugin-id/jsp/admin_menu.jsp"
+      validate="false">
+      <forward name="back" path="/plugin-id/main_list.do" />
+      <forward name="BasicSetteing" path="/plugin-id/admin_basic_setteing.do" />
+      <forward name="FooSetting" path="/plugin-id/admin_foo_setting.do" />
+      <forward name="BarSetting" path="/plugin-id/admin_bar_setting.do" />
+    </action>
+
+    <!-- 管理者設定：基本設定画面 -->
+    <action
+      path="/plugin-id/admin_basic_setteing"
+      name="tplAdminBasicSetteingForm"
+      scope="request"
+      type="jp.groupsession.v2.tpl.admn.BasicSetteingAction"
+      input="/WEB-INF/plugin/plugin-id/jsp/admin_basic_setteing.jsp"
+      validate="false">
+      <forward name="back" path="/plugin-id/main_menu.do" />
+    </action>
+
+    <!-- 管理者設定：〇〇設定画面 -->
+    <action
+      path="/plugin-id/admin_foo_setting"
+      name="tplAdminFooSettingForm"
+      scope="request"
+      type="jp.groupsession.v2.tpl.admn.FooSettingAction"
+      input="/WEB-INF/plugin/plugin-id/jsp/admin_foo_setting.jsp"
+      validate="false">
+      <forward name="back" path="/plugin-id/main_menu.do" />
+    </action>
+
+    <!-- 管理者設定：△△設定画面 -->
+    <action
+      path="/plugin-id/admin_bar_setting"
+      name="tplAdminBarSettingForm"
+      scope="request"
+      type="jp.groupsession.v2.tpl.admn.BarSettingAction"
+      input="/WEB-INF/plugin/plugin-id/jsp/admin_bar_setting.jsp"
+      validate="false">
+      <forward name="back" path="/plugin-id/main_menu.do" />
+    </action>
+
+    <!-- 個人設定メニュー画面 -->
+    <action
+      path="/plugin-id/private_menu"
+      name="tplPrivateMenuForm"
+      scope="request"
+      type="jp.groupsession.v2.tpl.prvt.MenuAction"
+      input="/WEB-INF/plugin/plugin-id/jsp/private_menu.jsp"
+      validate="false">
+      <forward name="back" path="/plugin-id/main_list.do" />
+      <forward name="BasicSetteing" path="/plugin-id/private_basic_setteing.do" />
+      <forward name="FooSetting" path="/plugin-id/private_foo_setting.do" />
+      <forward name="BarSetting" path="/plugin-id/private_bar_setting.do" />
+    </action>
+
+    <!-- 個人設定：基本設定画面 -->
+    <action
+      path="/plugin-id/private_basic_setteing"
+      name="tplPrivateBasicSetteingForm"
+      scope="request"
+      type="jp.groupsession.v2.tpl.prvt.BasicSetteingAction"
+      input="/WEB-INF/plugin/plugin-id/jsp/private_basic_setteing.jsp"
+      validate="false">
+      <forward name="back" path="/plugin-id/private_menu.do" />
+    </action>
+
+    <!-- 個人設定：〇〇設定画面 -->
+    <action
+      path="/plugin-id/private_foo_setting"
+      name="tplPrivateFooSettingForm"
+      scope="request"
+      type="jp.groupsession.v2.tpl.prvt.FooSettingAction"
+      input="/WEB-INF/plugin/plugin-id/jsp/private_foo_setting.jsp"
+      validate="false">
+      <forward name="back" path="/plugin-id/private_menu.do" />
+    </action>
+
+    <!-- 個人設定：△△設定画面 -->
+    <action
+      path="/plugin-id/private_bar_setting"
+      name="tplPrivateBarSettingForm"
+      scope="request"
+      type="jp.groupsession.v2.tpl.prvt.BarSettingAction"
+      input="/WEB-INF/plugin/plugin-id/jsp/private_bar_setting.jsp"
+      validate="false">
+      <forward name="back" path="/plugin-id/private_menu.do" />
+    </action>
+
+  </action-mappings>
+
+</struts-config>
